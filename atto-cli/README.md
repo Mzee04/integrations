@@ -105,7 +105,6 @@ an approved [account pool](https://github.com/attocash/integrations/blob/main/do
 | --- | --- |
 | Latest 10 ledger entries for account 0 | `atto history --index 0 --last 10` |
 | Check one payment without receiving it | `atto receipt <send-hash>` |
-| Match a confirmed SEND to an invoice | `atto verify-payment <send-hash> --to <recipient> --amount 1` |
 | Pending incoming payments | `atto receivables --limit 10` |
 | Observe incoming payment events | `atto watch receivable` |
 | Receive a batch for account 0 | `atto receive-all --index 0` |
