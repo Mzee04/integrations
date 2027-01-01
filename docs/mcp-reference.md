@@ -87,8 +87,8 @@ address and including ordinary payments to owned addresses. Internal transfers
 within an approved consolidation plan are excluded; the final payment counts
 once. An approved recipient allowlist also applies to those sends, including
 payments by personal label and Marketplace ATTO relays. The wallet checks the
-resolved destination and fails closed when the destination is not on the list or
-the saved list is malformed. An empty list pauses outgoing payments. Incoming
+resolved destination. An absent setting or `null` allows any recipient. An empty
+list pauses outgoing payments. A malformed list fails closed. Incoming
 payments and recovery of an already confirmed receipt stay available. Pausing
 does not cancel a payment already handed to Marketplace. Policies use `ATTO` or
 `RAW`; USD sends consume their converted RAW amount. Receiving and representative

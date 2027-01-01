@@ -129,7 +129,7 @@ test('amount-only proposals preserve recipients and label payments check the res
   assert.equal(recovered.destination, f.recipient.address);
 });
 
-test('tightening recipients during a pending payment fails the pre-sign attempt and a fresh request pays after restore', { timeout: 30_000 }, async t => {
+test('a pre-sign recipient pause fails the original request; a confirmed payment still recovers', { timeout: 30_000 }, async t => {
   const f = await fixture(t, [10]);
   await approveRecipients(f.app, [f.recipient.address]);
   f.state.holdWork = gate();
@@ -139,18 +139,21 @@ test('tightening recipients during a pending payment fails the pre-sign attempt 
   f.state.holdWork.release();
   await assert.rejects(pending, { code: 'RECIPIENT_NOT_APPROVED' });
   assert.equal(f.state.publications.length, 0);
-  assert.notEqual(f.app.ledger.get('pending-recipient-change')?.status, 'published');
-
-  await approveRecipients(f.app, [f.recipient.address]);
   const failed = f.app.ledger.get('pending-recipient-change');
   assert.equal(failed?.status, 'failed');
   assert.equal(failed?.hash, undefined);
+
+  await approveRecipients(f.app, [f.recipient.address]);
   await assert.rejects(f.app.call('send', f.request('pending-recipient-change', '1', { index: 0 })), { code: 'REQUEST_FAILED' });
   assert.equal(f.state.publications.length, 0);
+  const original = f.app.ledger.get('pending-recipient-change');
+  assert.equal(original?.status, 'failed');
+  assert.equal(original?.hash, undefined);
 
   const paid = await f.app.call('send', f.request('after-recipient-restore', '1', { index: 0 }));
   assert.equal(paid.status, 'published');
   assert.equal(f.state.publications.length, 1);
+  assert.deepEqual(await f.app.call('send', f.request('after-recipient-restore', '1', { index: 0 })), paid);
 });
 
 test('Marketplace ATTO relays honor the approved recipient list before signing', { timeout: 20_000 }, async t => {
