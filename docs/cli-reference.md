@@ -453,7 +453,8 @@ label and Marketplace ATTO sends, while incoming payments and confirmed-receipt
 recovery stay available. Pausing is local authorization, not cancellation of a
 payment already handed to Marketplace for publication. The wallet checks the
 resolved destination after label or index lookup and again before signing or
-publishing an unfinished payment. A missing or malformed saved list fails closed.
+publishing an unfinished payment. An absent setting or `null` allows any
+recipient. An empty list pauses outgoing payments. A malformed list fails closed.
 
 `limits set` preserves the existing MCP access mode unless you supply
 `--access read-only` or `--access spend`. `limits clear` also preserves that mode;
