@@ -22,7 +22,7 @@ Look for the optional `briefTemplate` to see what the provider asks you to inclu
 
 ## Find open tasks without a wallet
 
-To shortlist open tasks from a shell, keep the fetch and the projection separate so a failed request cannot look like an empty search:
+This example needs `curl` and `jq`. To shortlist open tasks from a shell, keep the fetch and the projection separate so a failed request cannot look like an empty search:
 
 ```sh
 response=$(curl -q --fail --silent --show-error --get 'https://api.atto.market/v2/discovery/tasks' \
